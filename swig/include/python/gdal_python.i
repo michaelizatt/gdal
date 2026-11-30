@@ -4068,6 +4068,7 @@ def WarpOptions(options=None, format=None,
          copyMetadata = True, metadataConflictValue=None,
          setColorInterpretation = False,
          overviewLevel = 'AUTO',
+         verticalShift = False, noVerticalShift = False,
          callback=None, callback_data=None):
     """Create a WarpOptions() object that can be passed to gdal.Warp()
 
@@ -4160,6 +4161,10 @@ def WarpOptions(options=None, format=None,
         whether to force color interpretation of input bands to output bands
     overviewLevel : any
         To specify which overview level of source files must be used
+    verticalShift : any
+        force the use of vertical shift
+    noVerticalShift: any
+        disable the use of vertical shift
     callback : any
         callback method
     callback_data : any
@@ -4296,6 +4301,11 @@ def WarpOptions(options=None, format=None,
 
         if overviewLevel is not None and overviewLevel != 'AUTO':
             new_options += ['-ovr', overviewLevel]
+
+        if verticalShift:
+            new_options += ['-vshift']
+        if noVerticalShift:
+            new_options += ['-novshift']
 
     if return_option_list:
         return new_options
